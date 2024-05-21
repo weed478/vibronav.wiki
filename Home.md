@@ -72,7 +72,7 @@ Clone the repository: `git clone https://github.com/weed478/vibronav`
 
 4. Command Line Arguments
 
-The detect_aruco2.py script accept command line arguments without specific names, simply as numerical values.
+The `detect_aruco2.py` script accepts command line arguments without specific names, simply as numerical values.
 
 Arguments should be passed as follows:
 * The first argument represents the code size.
