@@ -67,6 +67,7 @@ Clone the repository: `git clone https://github.com/weed478/vibronav`
 3. Run Marker Detection:
 `python detect_aruco2.py 10 2 1 0 50`
 4. Command Line Arguments
+
 The detect_aruco2.py script accept command line arguments without specific names, simply as numerical values.
 
 Arguments should be passed as follows:
