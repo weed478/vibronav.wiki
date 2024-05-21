@@ -67,7 +67,9 @@ Clone the repository: `git clone https://github.com/weed478/vibronav`
 `pip install opencv-python==4.7.0 numpy==1.26.4 argparse`
 
 3. Run Marker Detection:
+
 `python detect_aruco2.py 10 2 1 0 50`
+
 4. Command Line Arguments
 
 The detect_aruco2.py script accept command line arguments without specific names, simply as numerical values.
