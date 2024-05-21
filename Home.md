@@ -59,8 +59,11 @@ TODO
 * opencv=4.7.0
 * numpy=1.26.4
 * argparse
+
 `pip install python==3.11.8`
+
 `pip install opencv-python==4.7.0 numpy==1.26.4 argparse`
+
 3. Run Marker Detection:
 * `python detect_aruco2.py 10 2 1 0 50`
 4. Command Line Arguments
