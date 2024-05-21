@@ -53,7 +53,9 @@ TODO
 # Project Setup Instructions
 
 1. Clone the Project:
+
 Clone the repository: `git clone https://github.com/weed478/vibronav`
+
 2. Install Dependencies:
 * Python=3.11.8 
 * opencv=4.7.0
