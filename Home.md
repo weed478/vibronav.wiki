@@ -36,43 +36,133 @@ The main steps of the algorithm include:
 
 3. **Marker Detection and Tracking**: The algorithm continuously captures frames from the camera and detects ArUco markers using the `detectMarkers` function from the OpenCV ArUco module. Detected markers are drawn on the frame using the `drawDetectedMarkers` function.
 
-4. **Pose Estimation**: For each detected marker, the algorithm performs pose estimation using the solvePnP function from OpenCV. This step calculates the rotation and translation vectors of the marker relative to the camera coordinate system.
+4. **Pose Estimation**: For each detected marker, the algorithm performs pose estimation using the `solvePnP` function from OpenCV. This step calculates the rotation and translation vectors of the marker relative to the camera coordinate system.
 
 5. **Visualization**: The algorithm visualizes the detected markers and their pose by drawing coordinate axes on the frame using the `drawFrameAxes` function.
 
 6. **Command Line Arguments**: The algorithm accepts command-line arguments specifying parameters such as code size, board height, spacing between markers, board distance from the needle, and needle length. These arguments allow for customization of the algorithm's behavior based on the specific application requirements.
 
 ***
+# Block Diagram
+
+This section contains a function call diagram, illustrating the structure of function calls within the program, where each arrow signifies that one function calls another.
+
+[[https://github.com/weed478/vibronav/blob/master/images/function_call_diagram.png|alt=function_call_diagram]]
+
+***
 
 # Implementation Description
 
+This section outlines the core functions used in the script, providing a clear understanding of their purpose, input parameters, and expected outputs.
+
 ### Key functions
 
-1. **generate_plus_obj_points**
+1. **main**
 
-```
-def generate_plus_obj_points(code_size: int, plate_height: float, spacing: float, distance: float) -> np.ndarray:
-    # Function implementation
-```
-This function generates the 3D coordinates of the corners of the ArUco markers relative to their centers, accounting for the physical configuration of the board.
+Arguments:
 
-2. **main**
+* code_side_length (int): The length of the side of the marker code.
+* board_height (float): The height of the board's protrusion.
+* spacing (float): The spacing between markers.
+* distance (float): The distance from the board to the needle.
+* needle_length (float): The length of the needle.
 
-```
-def main(a, h, s, d, l):
-    # Function implementation
-```
-This function captures video from a camera, detects ArUco markers, and computes the pose of the board. It also visualizes the detected markers and coordinate axes.
+Description: 
+
+This function captures video from a camera, detects ArUco markers, and computes the pose of the board (camera coordinate system). It also visualizes the detected markers and coordinate axes.
+
+2. **generate_plus_obj_points**
+
+Parameters:
+
+* code_side_length (int): The side length of the code marker.
+* board_height (float): The height of the board protrusion on which markers are placed.
+* spacing (float): The spacing between the ArUco markers.
+* distance (float): The distance from the board edge to the needle base.
+
+Returns:
+
+* np.ndarray: An array containing the coordinates of the corners of the markers.
+
+Description:
+
+This function calculates and returns the 3D coordinates (world coordinate system) of the corners of the ArUco markers relative to their centers, accounting for the physical configuration of the board. 
+
+3. **calculate_needle_base_distance**
+
+Parameters:
+
+* code_side_length (int): The length of the code side.
+* spacing (float): The spacing between markers.
+* coef (float): The scaling coefficient.
+* distance (float): The distance from the board edge to the needle base.
+
+Returns:
+
+* float: The calculated distance from the center of the central marker to the needle base.
+
+Description:
+
+This function computes the distance from the center of the central marker to the needle base, considering the marker side length, spacing, scaling coefficient, and distance from the board edge to the needle base. If the input distance is zero, it returns zero; otherwise, it sums the distance from the central marker to the board edge with the distance from the board edge to the needle base.
+
+4. **get_marker_center_positions**
+
+Parameters:
+
+* code_side_length (float): The length of the code side.
+* spacing (float): The spacing between markers.
+* coef (float): The scaling coefficient.
+
+Returns:
+
+* list: A list containing tuples representing the positions of markers centers.
+        Each tuple contains two elements (x, y) representing the coordinates of
+        a marker center. 
+
+Description:
+
+This function calculates and returns the positions of the centers of markers arranged in a '+' shape, based on the marker side length, spacing, and a scaling coefficient.
+
+5. **get_marker_corners_heights**
+
+Parameters:
+
+* board_height (float): The height of the protrusion of board.
+
+Returns:
+
+* list: A list containing tuples representing the heights of marker corners.
+        Each tuple contains four elements corresponding to the heights of the
+        four corners of a marker. The order of heights in each tuple is (z0, z1, z2, z3).
+
+Description:
+
+This function returns a list of tuples, where each tuple represents the heights of the four corners of a marker, following the order (z0, z1, z2, z3) for the top-left, top-right, bottom-right, and bottom-left corners, respectively.
+
+6. **generate_markers_corners_coordinates**
+
+Parameters:
+* points (list): A list to append the generated corner coordinates.
+* x (float): The x-coordinate of the marker center.
+* y (float): The y-coordinate of the marker center.
+* z_values (tuple): A tuple containing the z-coordinates for the four corners of the marker (z0, z1, z2, z3).
+* offset_x (float): The offset to apply along the x-axis for the corner coordinates.
+* offset_y (float): The offset to apply along the y-axis for the corner coordinates.
+
+Description:
+
+This function constructs the coordinates of marker corners relative to their respective centers, incorporating offsets along the x and y axes.
 
 ***
 
 # Project Setup Instructions
 
-1. Clone the Project:
+1. **Clone the Project**
 
 Clone the repository: `git clone https://github.com/weed478/vibronav`
 
-2. Install Dependencies:
+2. **Install Dependencies**
+
 * Python=3.11.8 
 * opencv=4.7.0
 * numpy=1.26.4
@@ -82,30 +172,27 @@ Clone the repository: `git clone https://github.com/weed478/vibronav`
 
 `pip install opencv-python==4.7.0 numpy==1.26.4 argparse`
 
-3. Run Marker Detection:
+3. **Run Marker Detection**
 
 To run the code, use the following command:
 
-`python script_name.py <code_size> <plate_height> <spacing> <distance> <needle_length>`
+`py detect_aruco2.py <code_side_length> <board_height> <spacing> <distance> <needle_length>`
 
 Example: 
 
-`python detect_aruco2.py 10 2 1 0 50`
+`py detect_aruco2.py -a 10 -b 2 -s 1 -d 0 -l 50`
 
-4. Command Line Arguments
+To stop the script, press the 'q' key on your keyboard.
 
-The `detect_aruco2.py` script accepts command line arguments without specific names, simply as numerical values.
+4. **Command Line Arguments**
 
-Arguments should be passed as follows:
-* The first argument represents the code size.
-* The second argument represents the plate height.
-* The third argument represents the spacing between ArUco markers.
-* The fourth argument represents the plate distance from the needle.
-* The fifth argument represents the needle length.
-***
+The `detect_aruco2.py` script accepts the following command-line arguments:
 
-# Block Diagram
+* -a (--code_side_length): Length of the side of the ArUco marker.
+* -b (--pboard_height): Height of the board's protrusion.
+* -s (--spacing): Spacing between the ArUco markers.
+* -d (--distance): Distance from the board edge to the needle base.
+* -l (--needle_length): Length of the needle.
 
-TODO
 
 
