@@ -53,7 +53,7 @@ This section contains a function call diagram, illustrating the structure of fun
 
 # Implementation Description
 
-This section outlines the core functions used in the script, providing a clear understanding of their purpose, input parameters, and expected outputs.
+This section outlines the core functions used in the `detect_aruco2.py` script, providing a clear understanding of their purpose, input parameters, and expected outputs.
 
 ### Key functions
 
