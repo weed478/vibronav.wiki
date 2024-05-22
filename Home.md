@@ -16,7 +16,7 @@ Welcome to the technical documentation of the project for detecting ArUco marker
 ArUco markers are square codes that can be used for precise tracking of objects in 3D space. Using the OpenCV library, these markers can be identified in an image, and their position and orientation in space can be calculated.
 
 ### Markers position in world coordinate system
-In this project, the detection involves five ArUco markers with IDs ranging from 0 to 4. These markers are arranged in a "+" shape, with a central marker (ID 0) and four surrounding markers (IDs 1 to 4). The ArUco markers are located in the project under the (markers/cross.png)[https://github.com/weed478/vibronav/blob/master/markers/cross.png] path in a 1:1 scale.
+In this project, the detection involves five ArUco markers with IDs ranging from 0 to 4. These markers are arranged in a "+" shape, with a central marker (ID 0) and four surrounding markers (IDs 1 to 4). The ArUco markers are located in the project under the (markers/cross.png)(https://github.com/weed478/vibronav/blob/master/markers/cross.png) path in a 1:1 scale.
 
 ### Board design
 The printed markers are placed on a square board with a protrusion in the shape of a "+", intended to improve marker visibility in different board orientations. This board design leads to variations in the Z-coordinates of the markers' corners, and also causes differences in the perceived lengths of the x and y sides of the ArUco markers when viewed from above.
