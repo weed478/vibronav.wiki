@@ -176,7 +176,7 @@ Clone the repository: `git clone https://github.com/weed478/vibronav`
 
 To run the code, use the following command:
 
-`py detect_aruco2.py <code_side_length> <board_height> <spacing> <distance> <needle_length>`
+`py detect_aruco2.py -a <code_side_length> -b <board_height> -s <spacing> -d <distance> -l <needle_length>`
 
 Example: 
 
