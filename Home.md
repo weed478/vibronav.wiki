@@ -176,11 +176,24 @@ Clone the repository: `git clone https://github.com/weed478/vibronav`
 
 To run the code, use the following command:
 
-`py detect_aruco2.py -a <code_side_length> -b <board_height> -s <spacing> -d <distance> -l <needle_length>`
+`py detect_aruco2.py -c <camera index> -a <code_side_length> -b <board_height> -s <spacing> -d <distance> -l <needle_length>`
 
 Example: 
 
 `py detect_aruco2.py -a 10 -b 2 -s 1 -d 0 -l 50`
+
+Alternatively, you can run the script with the default parameters by omitting the arguments:
+
+`py detect_aruco2.py`
+
+The default parameters are:
+
+* Camera index: 0
+* Marker side length: 10
+* Board protrusion height: 5
+* Spacing between ArUco markers: 1
+* Board distance from the needle: 0
+* Needle length: 50
 
 To stop the script, press the 'q' key on your keyboard.
 
@@ -188,8 +201,9 @@ To stop the script, press the 'q' key on your keyboard.
 
 The `detect_aruco2.py` script accepts the following command-line arguments:
 
+* -c (--camera): Camera index.
 * -a (--code_side_length): Length of the side of the ArUco marker.
-* -b (--pboard_height): Height of the board's protrusion.
+* -b (--board_height): Height of the board's protrusion.
 * -s (--spacing): Spacing between the ArUco markers.
 * -d (--distance): Distance from the board edge to the needle base.
 * -l (--needle_length): Length of the needle.
